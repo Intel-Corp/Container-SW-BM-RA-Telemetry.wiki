@@ -195,7 +195,7 @@ Go to Host Groups -> Grid
 
 Wait for 1 minute periodically updating the page to see that &quot;MCE Corrected Memory Errors&quot; Service becomes yellow (indicates WARNING message)
 
-![grafana](https://avatars2.githubusercontent.com/u/424806?s=460&v=4)
+![nagios](https://raw.githubusercontent.com/Intel-Corp/Container-SW-BM-RA-Telemetry/master/images/nagios.png)
 
 Inject few DIMM uncorrected memory error on (A):
 
