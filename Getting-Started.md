@@ -8,19 +8,19 @@
 - _build\_collectd.sh – installs collectd and cadvisor-collectd dependencies. Clones, builds and installs collectd and cadvisor-collectd repositories and prepares the configuration.
 - conf/ folder – contains configuration for cadvisor-collectd, collectd and write\_csv plugins:
 _cadvisor.conf
--- cadvisor.yaml
--- collectd.conf
--- write\_csv.conf
+ - cadvisor.yaml
+ - collectd.conf
+ - write\_csv.conf
 - patch/ folder – contains multi index support patch for snmp\_agent and patch for cadvisor-collectd plugins:
--- snmp\_agent.patch
+ - snmp\_agent.patch
 cadvisor-collectd.patch
 - snmp/ folder – contains MIBs and configuration files for snmp\_agent plugin.
--- collectd\_snmp\_agent\_containers.conf
--- snmpd.conf
--- Intel-Common-MIB.mib.txt
--- Intel-SA.txt
--- Container-Cpu.txt
--- Container-FS.txt
+ - collectd\_snmp\_agent\_containers.conf
+ - snmpd.conf
+ - Intel-Common-MIB.mib.txt
+ - Intel-SA.txt
+ - Container-Cpu.txt
+ - Container-FS.txt
 
 _Container-IOStats.txt
 Container-LoadStats.txt
