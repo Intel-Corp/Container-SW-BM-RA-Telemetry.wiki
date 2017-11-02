@@ -4,23 +4,23 @@
 
 **collectd\_script folder container following files/folders:**
 
-- _snmp\_deps.sh_ – installs snmp dependencies and moves necessary snmp\_agent plugin mibs to the proper folders and prepares the snmp\_agent plugin configuration.
-- _build\_collectd.sh_ – installs collectd and cadvisor-collectd dependencies. Clones, builds and installs collectd and cadvisor-collectd repositories and prepares the configuration.
+- _snmp\_deps.sh – installs snmp dependencies and moves necessary snmp\_agent plugin mibs to the proper folders and prepares the snmp\_agent plugin configuration.
+- _build\_collectd.sh – installs collectd and cadvisor-collectd dependencies. Clones, builds and installs collectd and cadvisor-collectd repositories and prepares the configuration.
 - conf/ folder – contains configuration for cadvisor-collectd, collectd and write\_csv plugins:
 _cadvisor.conf
-cadvisor.yaml
-collectd.conf
-write\_csv.conf_
+-- cadvisor.yaml
+-- collectd.conf
+-- write\_csv.conf
 - patch/ folder – contains multi index support patch for snmp\_agent and patch for cadvisor-collectd plugins:
-_snmp\_agent.patch
-cadvisor-collectd.patch_
+-- snmp\_agent.patch
+cadvisor-collectd.patch
 - snmp/ folder – contains MIBs and configuration files for snmp\_agent plugin.
-_collectd\_snmp\_agent\_containers.conf
-snmpd.con
-Intel-Common-MIB.mib.txt
-Intel-SA.txt
-Container-Cpu.txt
-Container-FS.txt_
+-- collectd\_snmp\_agent\_containers.conf
+-- snmpd.conf
+-- Intel-Common-MIB.mib.txt
+-- Intel-SA.txt
+-- Container-Cpu.txt
+-- Container-FS.txt
 
 _Container-IOStats.txt
 Container-LoadStats.txt
