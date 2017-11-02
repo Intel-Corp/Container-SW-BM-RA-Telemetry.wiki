@@ -190,10 +190,10 @@ Install and start the grafana service:
 
 Create new data source in grafana web.
 
-![grafana](https://avatars2.githubusercontent.com/u/424806?s=460&v=4)
+![grafana](https://raw.githubusercontent.com/Intel-Corp/Container-SW-BM-RA-Telemetry/master/images/grafana-create-data-source.png)
 
 Import snmp dashboard to the Grafana from the following JSON:
 
-![grafana](https://avatars2.githubusercontent.com/u/424806?s=460&v=4)
+![grafana](https://raw.githubusercontent.com/Intel-Corp/Container-SW-BM-RA-Telemetry/master/images/grafana-import-snmp.png)
 
 **Reference grafana json file**
