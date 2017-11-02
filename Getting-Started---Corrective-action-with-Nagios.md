@@ -1,4 +1,4 @@
-## A.2Deployment Guide for corrective action with Nagios
+## Deployment Guide for Kubernetes corrective action with Nagios
 
 This setup assumes 2 machines, Machine(A) and Machine(B).
 
