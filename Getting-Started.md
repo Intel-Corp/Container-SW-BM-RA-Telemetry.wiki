@@ -2,19 +2,7 @@
 
 ### Overview of automated scripts (collectd\_scripts.tgz). (Ubuntu 16.04)
 
-**collectd\_script folder**
-**#
-[ANNOTATION:
-
-BY &#39;O Neill, David M&#39;
-ON &#39;2017-10-20T11:42:00&#39;ONDM
-NOTE: &#39;Not as of yet&#39;]**
-**#
-[ANNOTATION:
-
-BY &#39;Mcmahon, Haidee&#39;
-ON &#39;2017-10-19T18:27:00&#39;MH
-NOTE: &#39;Where are these scripts?  Is there a Url?&#39;] ****container**  **following files/folders:**
+**collectd\_script folder container following files/folders:**
 
 - _snmp\_deps.sh_ – installs snmp dependencies and moves necessary snmp\_agent plugin mibs to the proper folders and prepares the snmp\_agent plugin configuration.
 - _build\_collectd.sh_ – installs collectd and cadvisor-collectd dependencies. Clones, builds and installs collectd and cadvisor-collectd repositories and prepares the configuration.
@@ -41,15 +29,7 @@ Container-Network.txt_
 
 ### Installation steps
 
-1.
-**1.** Decompress archive and move it to base
-#
-[ANNOTATION:
-
-BY &#39;Mcmahon, Haidee&#39;
-ON &#39;2017-10-19T18:27:00&#39;MH
-NOTE: &#39;This should be in a &quot;How to Install&quot; section, not in the appendix?  What are the installation scripts for?&#39;]
-directory.
+1. **1.** Decompress archive and move it to base directory.
 
 $ tar –xzf collectd\_scripts.tgz
 
@@ -129,14 +109,7 @@ $ snmpwalk -v2c -c public localhost CONTAINER-LOADSTATS-MIB::containerLoadStats
 
 $ snmpwalk -v2c -c public localhost CONTAINER-NETWORK-MIB::containerNetwork
 
-### Telegraf / InfluxDB / grafana
-#
-[ANNOTATION:
-
-BY &#39;Mcmahon, Haidee&#39;
-ON &#39;2017-10-19T18:30:00&#39;MH
-NOTE: &#39;More meaning ful heading……How to configure required Databases&quot;&#39;]
-configuration.
+### Telegraf / InfluxDB / grafana configuration.
 
 1. **Install and configure Telegraf**
 
@@ -288,21 +261,7 @@ Import snmp dashboard to the Grafana from the following JSON:
 
 **Reference grafana json file**
 
-## A.2Deployment
-#
-[ANNOTATION:
-
-BY &#39;O Neill, David M&#39;
-ON &#39;2017-10-20T11:43:00&#39;ONDM
-NOTE: &#39;&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Mcmahon, Haidee&#39;
-ON &#39;2017-10-19T18:34:00&#39;MH
-NOTE: &#39;Deployment guide for what?&#39;]
-Guide for corrective action with Nagios
+## A.2Deployment Guide for corrective action with Nagios
 
 This setup assumes 2 machines, Machine(A) and Machine(B).
 
