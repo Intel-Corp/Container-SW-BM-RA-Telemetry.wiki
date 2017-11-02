@@ -28,21 +28,21 @@ cadvisor-collectd.patch
 
 ### Installation steps
 
-1. **1.** Decompress archive and move it to base directory.
+**1.** Decompress archive and move it to base directory.
 
 $ tar –xzf collectd\_scripts.tgz
 
 $ mv –rf collectd\_scripts /opt/
 
-1. **2.** Install SNMP dependencies first
+**2.** Install SNMP dependencies first
 
 $ ./snmp\_deps.sh
 
-1. **3.** Build and install collectd.
+**3.** Build and install collectd.
 
 $ ./build\_collectd.sh
 
-1. **4.** Running cadvisor and Prometheus images in docker container:
+**4.** Running cadvisor and Prometheus images in docker container:
 
 $ docker run --name=cadvisor \
 
@@ -60,15 +60,15 @@ $ docker run --name=cadvisor \
 
 $ docker run -d -p 9090:9090 prom/prometheus
 
-1. **5.** Verify cadvisor metrics can be accessible
+**5.** Verify cadvisor metrics can be accessible
 
 $ curl -s &quot;localhost:5000/api/v2.0/stats?type=docker&amp;recursive=true&amp;count=1&quot; | python -m json.tool
 
-1. **6.** Run collectd
+**6.** Run collectd
 
 $ /opt/collectd/sbin/collectd -f  -C /etc/collectd/collectd.conf
 
-1. **7.** Metrics retrieved from cadvisor will be recorded in _/opt/collectd/csv/_ folder.
+**7.** Metrics retrieved from cadvisor will be recorded in _/opt/collectd/csv/_ folder.
 
 $ ls -l /opt/collectd/csv/
 
@@ -96,7 +96,7 @@ cadvisor-memory-hierarchical\_data
 
 cadvisor-net-if0
 
-1. **8.** Metrics retrieved from cadvisor can also be viewed using SNMP.
+**8.** Metrics retrieved from cadvisor can also be viewed using SNMP.
 
 $ snmpwalk -v2c -c public localhost CONTAINER-CPU-MIB::containerCpu
 
