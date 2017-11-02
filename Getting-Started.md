@@ -35,77 +35,56 @@ cadvisor-collectd.patch
 
 **2.** Install SNMP dependencies first
 
-$ ./snmp\_deps.sh
+     ./snmp\_deps.sh
 
 **3.** Build and install collectd.
 
-$ ./build\_collectd.sh
+     ./build\_collectd.sh
 
 **4.** Running cadvisor and Prometheus images in docker container:
 
-$ docker run --name=cadvisor \
+     docker run --name=cadvisor \
+       -v /:/rootfs:ro \
+       -v /var/run:/var/run:rw \
+       -v /sys:/sys:ro \
+       -v /var/lib/docker/:/var/lib/docker:ro \
+       -p 5000:8080 \
+       -d google/cadvisor:latest
 
-  -v /:/rootfs:ro \
-
-  -v /var/run:/var/run:rw \
-
-  -v /sys:/sys:ro \
-
-  -v /var/lib/docker/:/var/lib/docker:ro \
-
-  -p 5000:8080 \
-
-  -d google/cadvisor:latest
-
-$ docker run -d -p 9090:9090 prom/prometheus
+     docker run -d -p 9090:9090 prom/prometheus
 
 **5.** Verify cadvisor metrics can be accessible
 
-$ curl -s &quot;localhost:5000/api/v2.0/stats?type=docker&amp;recursive=true&amp;count=1&quot; | python -m json.tool
+     curl -s &quot;localhost:5000/api/v2.0/stats?type=docker&amp;recursive=true&amp;count=1&quot; | python -m json.tool
 
 **6.** Run collectd
 
-$ /opt/collectd/sbin/collectd -f  -C /etc/collectd/collectd.conf
+     /opt/collectd/sbin/collectd -f  -C /etc/collectd/collectd.conf
 
 **7.** Metrics retrieved from cadvisor will be recorded in _/opt/collectd/csv/_ folder.
 
-$ ls -l /opt/collectd/csv/
+     ls -l /opt/collectd/csv/
+       cadvisor
+       reverent\_sammet
 
-cadvisor
-
-reverent\_sammet
-
-$ ls -l /opt/collectd/csv/reverent\_sammet/
-
-cadvisor-blkio-8\_0
-
-cadvisor-cpu
-
-cadvisor-cpu-0
-
-cadvisor-cpu-1
-
-cadvisor-fs-dev\_sda1
-
-cadvisor-memory
-
-cadvisor-memory-container\_data
-
-cadvisor-memory-hierarchical\_data
-
-cadvisor-net-if0
+     ls -l /opt/collectd/csv/reverent\_sammet/
+       cadvisor-blkio-8\_0
+       cadvisor-cpu
+       cadvisor-cpu-0
+       cadvisor-cpu-1
+       cadvisor-fs-dev\_sda1
+       cadvisor-memory
+       cadvisor-memory-container\_data
+       cadvisor-memory-hierarchical\_data
+       cadvisor-net-if0
 
 **8.** Metrics retrieved from cadvisor can also be viewed using SNMP.
 
-$ snmpwalk -v2c -c public localhost CONTAINER-CPU-MIB::containerCpu
-
-$ snmpwalk -v2c -c public localhost CONTAINER-MEMORY-MIB::containerMemory
-
-$ snmpwalk -v2c -c public localhost CONTAINER-FS-MIB::containerFs
-
-$ snmpwalk -v2c -c public localhost CONTAINER-LOADSTATS-MIB::containerLoadStats
-
-$ snmpwalk -v2c -c public localhost CONTAINER-NETWORK-MIB::containerNetwork
+     snmpwalk -v2c -c public localhost CONTAINER-CPU-MIB::containerCpu
+     snmpwalk -v2c -c public localhost CONTAINER-MEMORY-MIB::containerMemory
+     snmpwalk -v2c -c public localhost CONTAINER-FS-MIB::containerFs
+     snmpwalk -v2c -c public localhost CONTAINER-LOADSTATS-MIB::containerLoadStats
+     snmpwalk -v2c -c public localhost CONTAINER-NETWORK-MIB::containerNetwork
 
 ### Telegraf / InfluxDB / grafana configuration.
 
@@ -113,141 +92,101 @@ $ snmpwalk -v2c -c public localhost CONTAINER-NETWORK-MIB::containerNetwork
 
 Install Telegraf and configure it to get collectd metrics and send them into InfluxDB.
 
-$ wget https://dl.influxdata.com/telegraf/releases/telegraf\_1.3.3-1\_amd64.deb
-
-$ dpkg -i telegraf\_1.3.3-1\_amd64.deb
+     wget https://dl.influxdata.com/telegraf/releases/telegraf\_1.3.3-1\_amd64.deb
+     dpkg -i telegraf\_1.3.3-1\_amd64.deb
 
 Update the /etc/telegraf/telegraf.conf Telegraf configuration file by adding the following lines:
 
-   [[inputs.snmp]]
+     [[inputs.snmp]]
+       agents = [&quot;127.0.0.1:161&quot;]
+       ## Timeout for each SNMP query.
+       timeout = &quot;5s&quot;
+       
+       ## Number of retries to attempt within timeout.
+       retries = 3
 
-     agents = [&quot;127.0.0.1:161&quot;]
+       ## SNMP version, values can be 1, 2, or 3
+       version = 2
 
-     ## Timeout for each SNMP query.
+       ## SNMP community string.
+       community = &quot;public&quot;
 
-     timeout = &quot;5s&quot;
-
-     ## Number of retries to attempt within timeout.
-
-     retries = 3
-
-     ## SNMP version, values can be 1, 2, or 3
-
-     version = 2
-
-     ## SNMP community string.
-
-     community = &quot;public&quot;
-
-  [[inputs.snmp.table]]
-
-    ## auto populate table&#39;s fields using the MIB
-
-    name = &quot;cpuUsageTable&quot;
-
-    oid = &quot;CONTAINER-CPU-MIB::cpuUsageTable&quot;
-
-   [[inputs.snmp.table.field]]
-
-      name = &quot;cpuContainerId&quot;
-
-      oid = &quot;CONTAINER-CPU-MIB::cpuContainerId&quot;
-
-      is\_tag = true
-
- [[inputs.snmp.table]]
-
-    ## auto populate table&#39;s fields using the MIB
-
-    name = &quot;cpuCoreUsageTable&quot;
-
-    oid = &quot;CONTAINER-CPU-MIB::cpuCoreUsageTable&quot;
-
-    [[inputs.snmp.table.field]]
-
-      name = &quot;cpuCoreContainerId&quot;
-
-      oid = &quot;CONTAINER-CPU-MIB::cpuCoreContainerId&quot;
-
-      is\_tag = true
-
-  [[inputs.snmp.table]]
-
-    ## auto populate table&#39;s fields using the MIB
-
-    name = &quot;memoryTable&quot;
-
-    oid = &quot;CONTAINER-MEMORY-MIB::memoryTable&quot;
-
-    [[inputs.snmp.table.field]]
-
-      name = &quot;memoryContainerId&quot;
-
-      oid = &quot;CONTAINER-MEMORY-MIB::memoryContainerId&quot;
-
-      is\_tag = true
-
-   [[inputs.snmp.table]]
-
-     ## auto populate table&#39;s fields using the MIB
-
-     name = &quot;memoryDataTable&quot;
-
-     oid = &quot;CONTAINER-MEMORY-MIB::memoryDataTable&quot;
+     [[inputs.snmp.table]]
+       ## auto populate table&#39;s fields using the MIB
+       name = &quot;cpuUsageTable&quot;
+       oid = &quot;CONTAINER-CPU-MIB::cpuUsageTable&quot;
 
      [[inputs.snmp.table.field]]
+       name = &quot;cpuContainerId&quot;
+       oid = &quot;CONTAINER-CPU-MIB::cpuContainerId&quot;
+       is\_tag = true
 
+     [[inputs.snmp.table]]
+       ## auto populate table&#39;s fields using the MIB
+       name = &quot;cpuCoreUsageTable&quot;
+       oid = &quot;CONTAINER-CPU-MIB::cpuCoreUsageTable&quot;
+
+     [[inputs.snmp.table.field]]
+       name = &quot;cpuCoreContainerId&quot;
+       oid = &quot;CONTAINER-CPU-MIB::cpuCoreContainerId&quot;
+       is\_tag = true
+
+     [[inputs.snmp.table]]
+       ## auto populate table&#39;s fields using the MIB
+       name = &quot;memoryTable&quot;
+       oid = &quot;CONTAINER-MEMORY-MIB::memoryTable&quot;
+
+     [[inputs.snmp.table.field]]
+       name = &quot;memoryContainerId&quot;
+       oid = &quot;CONTAINER-MEMORY-MIB::memoryContainerId&quot;
+       is\_tag = true
+
+     [[inputs.snmp.table]]
+       ## auto populate table&#39;s fields using the MIB
+       name = &quot;memoryDataTable&quot;
+       oid = &quot;CONTAINER-MEMORY-MIB::memoryDataTable&quot;
+
+     [[inputs.snmp.table.field]]
        name = &quot;memoryDataContainerId&quot;
-
        oid = &quot;CONTAINER-MEMORY-MIB::memoryDataContainerId&quot;
-
        is\_tag = true
 
 Restart Telegraf
 
-$ systemctl restart telegraf.service
+     systemctl restart telegraf.service
 
 1. **Install and configure InfluxDB.**
 
 Install and start the InfluxDB service:
 
-$ wget https://dl.influxdata.com/influxdb/releases/influxdb\_1.2.4\_amd64.deb
-
-$ dpkg -i influxdb\_1.2.4\_amd64.deb
-
-$ systemctl start influxdb
+     wget https://dl.influxdata.com/influxdb/releases/influxdb\_1.2.4\_amd64.deb
+     dpkg -i influxdb\_1.2.4\_amd64.deb 
+     systemctl start influxdb
 
 Enable web support by changing the admin section of the default InfluxDB configuration file (/etc/influxdb/influxdb.conf) as following:
 
-enabled=true
-
-bind-address =&quot;:8083&quot;
+     enabled=true
+     bind-address =&quot;:8083&quot;
 
 Change the collectd section of the default InfluxDB configuration file (/etc/influxdb/influxdb.conf) as following:
 
-[[collectd]]
-
-  enabled=true
-
-  bind-address =&quot;:25826&quot;
-
-  database=&quot;collectd\_db&quot;
-
-  typesdb=&quot;/opt/collectd/share/collectd/types.db&quot;
+     [[collectd]]
+       enabled=true
+       bind-address =&quot;:25826&quot;
+       database=&quot;collectd\_db&quot;
+       typesdb=&quot;/opt/collectd/share/collectd/types.db&quot;
 
 Restart InfluxDB service
 
-$ systemctl restart influxdb
+     systemctl restart influxdb
 
 1. **Install and configure grafana**
 
 Install and start the grafana service:
 
-$ wget https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana\_4.4.3\_amd64.deb
-
-$ dpkg -i grafana\_4.4.3\_amd64.deb
-
-$ systemctl restart grafana-server
+     wget https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana\_4.4.3\_amd64.deb
+     dpkg -i grafana\_4.4.3\_amd64.deb
+     systemctl restart grafana-server
 
 Create new data source in grafana web.
 
