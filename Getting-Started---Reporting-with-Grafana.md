@@ -196,4 +196,4 @@ Import snmp dashboard to the Grafana from the following JSON:
 
 ![grafana](https://raw.githubusercontent.com/Intel-Corp/Container-SW-BM-RA-Telemetry/master/images/grafana-import-snmp.png)
 
-**Reference grafana json file**
+[https://raw.githubusercontent.com/Intel-Corp/Container-SW-BM-RA-Telemetry/master/images/grafana-import-snmp.png](https://raw.githubusercontent.com/Intel-Corp/Container-SW-BM-RA-Telemetry/master/images/grafana-import-snmp.png)
