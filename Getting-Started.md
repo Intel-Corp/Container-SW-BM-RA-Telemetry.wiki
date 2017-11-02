@@ -29,8 +29,9 @@ cadvisor-collectd.patch
 ### Installation steps
 
 **1.** Decompress archive and move it to base directory.
-    tar –xzf collectd\_scripts.tgz
-    mv –rf collectd\_scripts /opt/
+
+     tar –xzf collectd\_scripts.tgz
+     mv –rf collectd\_scripts /opt/
 
 **2.** Install SNMP dependencies first
 
